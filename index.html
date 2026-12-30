@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow — the simple project & task manager for students, freelancers and small teams. Organise projects, break work into tasks, set priorities and deadlines, and watch progress update. Try the free live demo — no sign-up needed.">
+  <title>TaskFlow — Plan projects. Finish the work.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a5a28' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2">
+  <link rel="stylesheet" href="assets/css/marketing.css?v=2">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============================== Navigation ============================== -->
+<header class="m-nav">
+  <div class="m-wrap m-nav-inner">
+    <a class="brand" href="#top" aria-label="TaskFlow home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </span>
+      <span>TaskFlow</span>
+    </a>
+    <button class="m-nav-toggle" type="button" id="m-nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="m-nav-links">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="m-nav-links" id="m-nav-links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#demo">Live demo</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary" href="app.html" target="_blank" rel="noopener">
+        Try the live demo
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============================== Hero ============================== -->
+  <section class="m-hero" id="top">
+    <div class="m-wrap m-hero-grid">
+      <div class="m-reveal">
+        <span class="m-eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+          Project &amp; task management, minus the hassle
+        </span>
+        <h1>Turn messy to-do lists into <span class="accent">finished projects.</span></h1>
+        <p class="m-lede">TaskFlow helps students, freelancers and small teams organise projects, break work into tasks, set priorities and deadlines, and see exactly how much is done — at a glance, on any device.</p>
+        <div class="m-hero-actions">
+          <a class="btn btn-primary btn-lg" href="app.html" target="_blank" rel="noopener">
+            Launch the live demo
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </a>
+          <a class="btn btn-secondary btn-lg" href="#how">See how it works</a>
+        </div>
+        <div class="m-proof">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No account needed</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Opens instantly in your browser</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Works on phone, tablet &amp; desktop</span>
+        </div>
+      </div>
+
+      <div class="m-window m-reveal" role="img" aria-label="Preview of the TaskFlow Kanban board with three columns: To Do, In Progress and Completed.">
+        <div class="m-window-bar" aria-hidden="true">
+          <span class="m-dots"><i></i><i></i><i></i></span>
+          <span class="m-url">taskflow.app — Website Redesign</span>
+          <span style="width:45px"></span>
+        </div>
+        <div class="m-window-body" aria-hidden="true">
+          <div class="m-window-head">
+            <h3>Website Redesign</h3>
+            <span class="badge badge-active">Active</span>
+          </div>
+          <p class="m-window-sub">2 of 7 tasks completed</p>
+          <div class="progress">
+            <div class="progress-track"><div class="progress-fill" style="width:29%"></div></div>
+            <span class="progress-label">29%</span>
+          </div>
+          <div class="m-board">
+            <div class="m-col">
+              <div class="m-col-head">To Do <span class="count">2</span></div>
+              <div class="m-mini-card">Optimise images and lazy loading
+                <div class="m-tags"><span class="badge badge-medium">Medium</span></div>
+              </div>
+              <div class="m-mini-card">Write accessibility checklist
+                <div class="m-tags"><span class="badge badge-low">Low</span></div>
+              </div>
+            </div>
+            <div class="m-col">
+              <div class="m-col-head">In Progress <span class="count">2</span></div>
+              <div class="m-mini-card">Design new landing page hero
+                <div class="m-tags"><span class="badge badge-high">High</span><span class="badge badge-due-soon">Due in 2d</span></div>
+              </div>
+              <div class="m-mini-card">Rebuild navigation and footer
+                <div class="m-tags"><span class="badge badge-medium">Medium</span></div>
+              </div>
+            </div>
+            <div class="m-col">
+              <div class="m-col-head">Completed <span class="count">2</span></div>
+              <div class="m-mini-card">Audit existing pages and content
+                <div class="m-tags"><span class="badge badge-completed">Done</span></div>
+              </div>
+              <div class="m-mini-card">Choose new colour palette
+                <div class="m-tags"><span class="badge badge-completed">Done</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Stats strip ============================== -->
+  <div class="m-strip" aria-label="TaskFlow demo highlights">
+    <div class="m-wrap m-strip-grid">
+      <div class="m-stat"><div class="n">5</div><div class="l">sample projects pre-loaded</div></div>
+      <div class="m-stat"><div class="n">19</div><div class="l">tasks ready to explore</div></div>
+      <div class="m-stat"><div class="n">3</div><div class="l">board columns, drag &amp; drop</div></div>
+      <div class="m-stat"><div class="n">0</div><div class="l">accounts or passwords needed</div></div>
+    </div>
+  </div>
+
+  <!-- ============================== Features ============================== -->
+  <section class="m-section" id="features">
+    <div class="m-wrap">
+      <div class="m-section-head m-reveal">
+        <span class="m-eyebrow">Everything you need, nothing you don’t</span>
+        <h2>Simple on the surface. <span class="accent" style="color:var(--brand)">Powerful underneath.</span></h2>
+        <p>TaskFlow focuses on the core journey that gets work finished: create a project, add tasks, set priorities and deadlines, update statuses, and watch progress climb.</p>
+      </div>
+      <div class="m-features">
+        <article class="m-feature m-reveal">
+          <span class="fic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+          <h3>Projects &amp; live progress</h3>
+          <p>Create projects with descriptions, deadlines and statuses — Not Started, Active, On Hold or Completed. Progress calculates itself from your tasks, and past-due projects are flagged automatically.</p>
+        </article>
+        <article class="m-feature m-reveal">
+          <span class="fic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="11" rx="1"/><rect x="17" y="3" width="5" height="15" rx="1"/></svg></span>
+          <h3>Kanban board your way</h3>
+          <p>See work as To Do, In Progress and Completed cards. Drag a card to move it, use the dropdown, or flip to a compact list view — both always show the same, up-to-date information.</p>
+        </article>
+        <article class="m-feature m-reveal">
+          <span class="fic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></span>
+          <h3>Priorities &amp; deadlines that call out</h3>
+          <p>Mark tasks High, Medium or Low and give them due dates. Overdue and due-soon work is labelled in words and icons — never colour alone — on the board, in lists and on your dashboard.</p>
+        </article>
+        <article class="m-feature m-reveal">
+          <span class="fic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+          <h3>Find anything in seconds</h3>
+          <p>Search titles and descriptions, then combine filters for status, priority, project and due date — including “overdue” and “due within 7 days”. One click clears everything.</p>
+        </article>
+        <article class="m-feature m-reveal">
+          <span class="fic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <h3>Members &amp; assignments</h3>
+          <p>Add teammates to a project with roles, then assign tasks to the right person. Removed members’ tasks become unassigned automatically — no dangling references, no confusion.</p>
+        </article>
+        <article class="m-feature m-reveal">
+          <span class="fic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+          <h3>Fast, private, everywhere</h3>
+          <p>From lecture hall to client call, TaskFlow’s responsive layout adapts to phone, tablet and desktop. This demo runs 100% in your browser — no server, no uploads, nothing to install.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== How it works ============================== -->
+  <section class="m-section tint" id="how">
+    <div class="m-wrap">
+      <div class="m-section-head m-reveal">
+        <span class="m-eyebrow">How it works</span>
+        <h2>From idea to done in four steps</h2>
+        <p>No tutorial needed. If you can make a list, you already know how to use TaskFlow.</p>
+      </div>
+      <div class="m-steps">
+        <article class="card m-step m-reveal">
+          <span class="num" aria-hidden="true">1</span>
+          <h3>Create a project</h3>
+          <p>Give it a name, an optional description, a start date and a deadline — then pick a status that fits where it stands.</p>
+        </article>
+        <article class="card m-step m-reveal">
+          <span class="num" aria-hidden="true">2</span>
+          <h3>Break it into tasks</h3>
+          <p>Add each piece of work with a title, notes, a priority and a due date. Assign it to a teammate, or leave it unassigned.</p>
+        </article>
+        <article class="card m-step m-reveal">
+          <span class="num" aria-hidden="true">3</span>
+          <h3>Move the work</h3>
+          <p>Work through your board: drag cards from To Do to In Progress to Completed, or update status right from the list.</p>
+        </article>
+        <article class="card m-step m-reveal">
+          <span class="num" aria-hidden="true">4</span>
+          <h3>Watch progress climb</h3>
+          <p>Every status change recalculates project progress instantly. Overdue items surface on your dashboard until they’re done.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Live demo ============================== -->
+  <section class="m-section" id="demo">
+    <div class="m-wrap">
+      <div class="m-demo-panel m-reveal">
+        <div>
+          <span class="m-eyebrow" style="background:var(--surface)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
+            Live demo — no sign-up
+          </span>
+          <h2>Try the real app, right now</h2>
+          <p class="copy">The button below opens the full TaskFlow app in a new window, pre-loaded with a sample workspace so you can click around immediately. Everything works: create, edit, drag, filter, archive — break things freely, then reset the demo in Settings.</p>
+          <ul class="m-try-list">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Create a project and add your first tasks</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Drag “Rebuild navigation and footer” to Completed and watch progress jump</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Filter by High priority, then clear the filters in one click</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Assign a task to Amina, archive the project, then restore it</li>
+          </ul>
+          <div class="m-demo-cta-row">
+            <a class="btn btn-primary btn-lg" href="app.html" target="_blank" rel="noopener">
+              Open the live demo
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+            </a>
+            <a class="btn btn-secondary btn-lg" href="app.html" target="_blank" rel="noopener">Open in a new window</a>
+          </div>
+          <p class="m-demo-note">Opens <code>app.html</code> in a new window · Free · No account, no password, nothing to install.</p>
+        </div>
+        <div class="m-demo-visual">
+          <div class="m-window" role="img" aria-label="Preview of the TaskFlow dashboard overview.">
+            <div class="m-window-bar" aria-hidden="true">
+              <span class="m-dots"><i></i><i></i><i></i></span>
+              <span class="m-url">taskflow.app — Dashboard</span>
+              <span style="width:45px"></span>
+            </div>
+            <div class="m-window-body" aria-hidden="true">
+              <div class="m-window-head"><h3>Welcome back, Demo User</h3></div>
+              <p class="m-window-sub">4 active projects · 11 open tasks</p>
+              <div class="m-board" style="grid-template-columns:repeat(3,1fr);margin-top:6px">
+                <div class="m-col" style="min-height:0">
+                  <div class="m-col-head">Projects</div>
+                  <div style="font-size:24px;font-weight:800;color:var(--brand-strong)">4</div>
+                  <div class="m-window-sub" style="margin:2px 0 0">active right now</div>
+                </div>
+                <div class="m-col" style="min-height:0">
+                  <div class="m-col-head">Completed</div>
+                  <div style="font-size:24px;font-weight:800;color:var(--success)">6</div>
+                  <div class="m-window-sub" style="margin:2px 0 0">tasks finished</div>
+                </div>
+                <div class="m-col" style="min-height:0">
+                  <div class="m-col-head">Overdue</div>
+                  <div style="font-size:24px;font-weight:800;color:var(--danger)">2</div>
+                  <div class="m-window-sub" style="margin:2px 0 0">need attention</div>
+                </div>
+              </div>
+              <div style="margin-top:14px">
+                <p class="m-window-sub" style="margin-bottom:6px">Overall progress across active projects</p>
+                <div class="progress">
+                  <div class="progress-track"><div class="progress-fill" style="width:35%"></div></div>
+                  <span class="progress-label">35%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Who it's for ============================== -->
+  <section class="m-section tint" id="who">
+    <div class="m-wrap">
+      <div class="m-section-head m-reveal">
+        <span class="m-eyebrow">Who it’s for</span>
+        <h2>Made for people with too many tabs open</h2>
+        <p>Whether it’s a final-year project, a client deadline or the team’s next launch — TaskFlow keeps the plan in one calm place.</p>
+      </div>
+      <div class="m-audience">
+        <article class="card m-reveal">
+          <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Students &amp; individuals</h3>
+          <p>Juggle coursework, group assignments and personal goals without a learning curve. Spin up a project per module, drop in every deadline, and let the dashboard show what’s due next.</p>
+        </article>
+        <article class="card m-reveal">
+          <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Freelancers</h3>
+          <p>Keep every client’s workstream separate and visible. Priorities and due dates make heavy weeks manageable, and progress bars make status updates to clients effortless.</p>
+        </article>
+        <article class="card m-reveal">
+          <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Small teams</h3>
+          <p>A shared, at-a-glance view of who owns what and what’s slipping. Assign tasks to members, spot overdue work early, and stop chasing updates in chat threads.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== FAQ ============================== -->
+  <section class="m-section" id="faq">
+    <div class="m-wrap">
+      <div class="m-section-head m-reveal">
+        <span class="m-eyebrow">FAQ</span>
+        <h2>Questions, answered</h2>
+        <p>Everything you might want to know before opening the demo — including the honest bits.</p>
+      </div>
+      <div class="m-faq">
+        <details class="m-reveal">
+          <summary>Do I need to sign up or create an account?</summary>
+          <p>No. The live demo opens instantly — click any “Open the live demo” button and you’re straight into a sample workspace. Sign-in and registration pages have been deliberately retired for now (they’re blank if you ever land on them), so there’s nothing between you and trying the app.</p>
+        </details>
+        <details class="m-reveal">
+          <summary>Is the demo fully functional, or just pictures?</summary>
+          <p>It’s the real app. Create, edit, archive and delete projects; add, edit, duplicate and delete tasks; drag cards between columns; search and filter; manage members; tweak settings. Every primary button does something, and progress and overdue calculations update exactly as specified.</p>
+        </details>
+        <details class="m-reveal">
+          <summary>Where does my work get saved?</summary>
+          <p>This demo is frontend-only — pure HTML, CSS and JavaScript with no backend and no database. Your projects and tasks are stored in this browser’s local storage, on this device only. That makes the demo private and instant, but it also means data isn’t synced, shared or backed up, and clearing your browser data resets the workspace. Think of it as a safe sandbox for exploring TaskFlow.</p>
+        </details>
+        <details class="m-reveal">
+          <summary>Does it work on phones and tablets?</summary>
+          <p>Yes. The layout adapts from desktop to phone: navigation collapses, forms stack, and the Kanban board scrolls sideways on narrow screens so every column stays usable. Controls are keyboard accessible with visible focus, and status is never shown by colour alone.</p>
+        </details>
+        <details class="m-reveal">
+          <summary>How do progress and overdue flags work?</summary>
+          <p>Project progress is completed tasks divided by total tasks (0% when a project has no tasks yet). A task counts as overdue only when its due date has passed and it isn’t completed — finishing a task clears its overdue flag immediately, even if the date is in the past.</p>
+        </details>
+        <details class="m-reveal">
+          <summary>What happens when I want a “real” version?</summary>
+          <p>The demo’s data layer sits behind a small adapter, so a production build can swap browser storage for a proper backend — real accounts, server-side security and shared workspaces — without redesigning a single screen. The interface and workflows you see here carry over as-is.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== Final CTA ============================== -->
+  <section class="m-wrap" aria-label="Get started">
+    <div class="m-final m-reveal">
+      <h2>Ready to get organised?</h2>
+      <p>Open the live demo and create your first project in under a minute. No account, no download, no commitment — just click, explore, and feel the calm.</p>
+      <a class="btn btn-primary btn-lg" href="app.html" target="_blank" rel="noopener">
+        Launch the live demo
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<!-- ============================== Footer ============================== -->
+<footer class="m-footer">
+  <div class="m-wrap m-footer-inner">
+    <div class="m-footer-row">
+      <a class="brand" href="#top" aria-label="TaskFlow home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </span>
+        <span>TaskFlow</span>
+      </a>
+      <nav aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#demo">Live demo</a>
+        <a href="#faq">FAQ</a>
+        <a href="app.html" target="_blank" rel="noopener">Open the app</a>
+      </nav>
+    </div>
+    <p class="m-footer-note">TaskFlow demo website &amp; app — built with HTML, CSS and JavaScript only. No backend, no database: demo data is stored in your browser’s local storage and is not secure, shared or production-grade. Sign-in pages are intentionally blank while the demo is open to everyone. © <span id="m-year">2026</span> TaskFlow.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var toggle = document.getElementById('m-nav-toggle');
+    var links = document.getElementById('m-nav-links');
+    if (toggle && links) {
+      toggle.addEventListener('click', function () {
+        var open = links.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      });
+      links.addEventListener('click', function (e) {
+        if (e.target.closest('a') && !e.target.closest('a[target="_blank"]')) {
+          links.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+    var year = document.getElementById('m-year');
+    if (year) year.textContent = String(new Date().getFullYear());
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.m-reveal').forEach(function (el) { io.observe(el); });
+    } else {
+      document.querySelectorAll('.m-reveal').forEach(function (el) { el.classList.add('in'); });
+    }
+  })();
+</script>
+</body>
+</html>
