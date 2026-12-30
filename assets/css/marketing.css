@@ -176,7 +176,7 @@
 .m-final h2 { font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -.01em; }
 .m-final p { opacity: .88; margin: 14px auto 26px; max-width: 56ch; font-size: 16.5px; }
 .m-final .btn-primary { background: #faf3e3; color: #71481d; }
-.m-final .btn-primary:hover { background: #fff; }
+.m-final .btn-primary:hover { background: #fff9ee; }
 [data-theme="dark"] .m-final .btn-primary { background: var(--brand); color: #1c130b; }
 
 .m-footer { border-top: 1px solid var(--border); margin-top: 72px; background: var(--surface); }
