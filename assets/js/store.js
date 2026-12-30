@@ -381,6 +381,36 @@
 
   function logout() { clearSession(); }
 
+  function isForcedEmpty() {
+    try { return window.localStorage.getItem(EMPTY_FLAG) === '1'; } catch (e) { return false; }
+  }
+
+  /**
+   * Open-demo entry point (no sign-in). Reuses a valid session; otherwise
+   * signs in with the demo account (seeding the sample workspace on first
+   * run), or — after the user erased all local data — creates an empty
+   * Guest workspace so "erase everything" still means an empty start.
+   */
+  function ensureDemoSession() {
+    var existing = currentUser();
+    if (existing) return existing;
+    if (findUserByEmail('demo@taskflow.app')) {
+      var r = login('demo@taskflow.app', 'demo1234');
+      if (r.ok) return r.user;
+    }
+    if (isForcedEmpty()) {
+      var guest = {
+        id: uid('u'), name: 'Guest', email: 'guest@taskflow.demo',
+        passwordHash: hashPassword(uid('pw')), createdAt: Date.now()
+      };
+      db.users.push(guest);
+      save();
+      startSession(guest);
+      return publicUser(guest);
+    }
+    return demoLogin().user;
+  }
+
   function currentUser() {
     var s = getSession();
     var u = s ? findUserById(s.userId) : null;
@@ -795,6 +825,7 @@
       window.localStorage.removeItem(PREFS_KEY);
       window.localStorage.setItem(EMPTY_FLAG, '1');
     } catch (e) {}
+    db = emptyDb(); // clear in-memory copy too, so nothing resurrects before reload
   }
 
   function statusLabel(status) {
@@ -833,6 +864,7 @@
     register: register,
     login: login,
     demoLogin: demoLogin,
+    ensureDemoSession: ensureDemoSession,
     logout: logout,
     currentUser: currentUser,
     updateUser: updateUser,

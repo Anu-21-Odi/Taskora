@@ -20,9 +20,8 @@
   var sidebar = document.getElementById('sidebar');
   var overlay = document.getElementById('sidebar-overlay');
 
-  var PROTECTED = ['dashboard', 'projects', 'tasks', 'settings'];
-
-  function firstName(name) { return String(name || '').split(' ')[0] || ''; }
+  // No sign-in in the demo: the app opens straight into the sample workspace
+  // (see ensureDemoSession in store.js). #/signin and #/register are blank.
 
   /* --------------------------------------------------------------------------
    * Theme
@@ -74,8 +73,7 @@
   function finishRoute(focusMain) {
     if (!focusMain) return;
     window.scrollTo(0, 0);
-    var root = publicRoot.hidden ? viewEl : publicRoot;
-    var h1 = root && root.querySelector('h1');
+    var h1 = viewEl.querySelector('h1');
     if (h1) {
       if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1');
       try { h1.focus({ preventScroll: true }); } catch (e) {}
@@ -83,49 +81,33 @@
   }
 
   function route(focusMain) {
-    var user = S.currentUser();
     var parts = routeParts();
     var seg = parts[0] || '';
 
-    // Protected sections require a signed-in user.
-    if (PROTECTED.indexOf(seg) !== -1 && !user) {
-      location.hash = '#/signin';
-      return;
-    }
-
-    // Public pages (landing / sign in / register / unknown when signed out).
-    if (!user) {
+    // Retired auth pages: completely blank, and they do nothing at all.
+    if (seg === 'signin' || seg === 'register') {
       shell.hidden = true;
       publicRoot.hidden = false;
+      publicRoot.innerHTML = '';
+      U.closeModal();
       closeSidebar();
-      if (seg === 'signin') publicRoot.innerHTML = V.renderSignIn();
-      else if (seg === 'register') publicRoot.innerHTML = V.renderRegister();
-      else {
-        publicRoot.innerHTML = V.renderLanding();
-        document.title = 'TaskFlow — Project & Task Management';
-      }
-      finishRoute(focusMain);
+      document.title = 'TaskFlow';
       return;
     }
 
-    // Signed-in users landing on public/unknown routes go to the dashboard.
-    if (seg === '' || seg === 'signin' || seg === 'register' || PROTECTED.indexOf(seg) === -1) {
-      location.hash = '#/dashboard';
-      return;
-    }
-
+    // The demo needs no login — open (or restore) the demo session instantly.
+    var user = S.ensureDemoSession();
     publicRoot.hidden = true;
     shell.hidden = false;
     closeSidebar();
 
-    if (seg === 'dashboard') viewEl.innerHTML = V.renderDashboard(user);
-    else if (seg === 'projects' && parts[1]) viewEl.innerHTML = V.renderProjectWorkspace(user, parts[1]);
+    if (seg === 'projects' && parts[1]) viewEl.innerHTML = V.renderProjectWorkspace(user, parts[1]);
     else if (seg === 'projects') viewEl.innerHTML = V.renderProjects(user);
     else if (seg === 'tasks') viewEl.innerHTML = V.renderMyTasks(user);
     else if (seg === 'settings') viewEl.innerHTML = V.renderSettings(user);
     else viewEl.innerHTML = V.renderDashboard(user);
 
-    updateShell(user, seg);
+    updateShell(user, seg === '' ? 'dashboard' : seg);
     finishRoute(focusMain);
   }
 
@@ -237,30 +219,20 @@
     });
   }
 
-  function handleDemoLogin() {
-    var r = S.demoLogin();
-    if (r.ok) {
-      location.hash = '#/dashboard';
-      route(true);
-      U.toast('Signed in with the demo account.');
-    } else {
-      U.toast(r.error || 'Could not sign in with the demo account.', 'error');
-    }
-  }
-
   function handleDangerReset() {
     U.confirm({
       title: 'Reset demo data?',
       body: '<p class="confirm-text">This replaces <strong>all current projects and tasks</strong> with the ' +
-        'original demo workspace and signs you out. This cannot be undone.</p>',
+        'original demo workspace. This cannot be undone.</p>',
       confirmLabel: 'Reset demo data',
       danger: true
     }).then(function (ok) {
       if (!ok) return;
       S.resetAll();
-      location.hash = '#/signin';
+      S.ensureDemoSession();
+      location.hash = '#/dashboard';
       route(true);
-      U.toast('Demo data has been reset. Sign in with the demo account to explore it.');
+      U.toast('Demo data has been reset to the sample workspace.');
     });
   }
 
@@ -268,26 +240,17 @@
     U.confirm({
       title: 'Erase all local data?',
       body: '<p class="confirm-text">This permanently deletes <strong>every TaskFlow account, project and task</strong> ' +
-        'stored in this browser. The app will start empty next time. This cannot be undone.</p>',
+        'stored in this browser and starts you with an empty workspace. This cannot be undone.</p>',
       confirmLabel: 'Erase everything',
       danger: true
     }).then(function (ok) {
       if (!ok) return;
       S.wipeAll();
-      location.hash = '#/signin';
+      S.ensureDemoSession();
+      location.hash = '#/dashboard';
       route(true);
-      U.toast('All local TaskFlow data has been erased from this browser.');
+      U.toast('All local TaskFlow data has been erased. Fresh empty workspace.');
     });
-  }
-
-  function togglePassword(btn) {
-    var input = document.getElementById(btn.dataset.target);
-    if (!input) return;
-    var show = input.type === 'password';
-    input.type = show ? 'text' : 'password';
-    btn.innerHTML = U.icon(show ? 'eye-off' : 'eye', 18);
-    btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
-    input.focus();
   }
 
   document.addEventListener('click', function (e) {
@@ -300,13 +263,6 @@
       case 'menu-open': openSidebar(); break;
       case 'menu-close': closeSidebar(); break;
       case 'toggle-theme': toggleTheme(); break;
-      case 'logout':
-        S.logout();
-        closeSidebar();
-        location.hash = '#/signin';
-        route(true);
-        U.toast('You have been signed out.');
-        break;
       case 'create-project': if (user) V.openProjectForm(user); break;
       case 'create-task': if (user) openCreateTask(user, el.dataset.projectId); break;
       case 'open-task': {
@@ -354,8 +310,6 @@
         U.state.projects.showArchived = !U.state.projects.showArchived;
         rerender();
         break;
-      case 'toggle-password': togglePassword(el); break;
-      case 'demo-login': handleDemoLogin(); break;
       case 'modal-close': U.closeModal(); break;
       case 'toast-close': {
         var t = el.closest('.toast');
@@ -467,19 +421,7 @@
       if (submitBtn) submitBtn.disabled = false;
     }
 
-    if (kind === 'signin') {
-      var r = S.login(data.email, data.password);
-      if (!r.ok) { failAlert(r.error); return; }
-      location.hash = '#/dashboard';
-      route(true);
-      U.toast('Welcome back, ' + firstName(r.user.name) + '.');
-    } else if (kind === 'register') {
-      var rr = S.register(data);
-      if (!rr.ok) { failAlert(rr.error); return; }
-      location.hash = '#/dashboard';
-      route(true);
-      U.toast('Account created — welcome to TaskFlow, ' + firstName(rr.user.name) + '.');
-    } else if (kind === 'project') {
+    if (kind === 'project') {
       var user = S.currentUser();
       if (!user) return;
       var res = form.dataset.id ? S.updateProject(form.dataset.id, user, data) : S.createProject(user, data);
@@ -633,5 +575,6 @@
   window.addEventListener('hashchange', function () { route(true); });
 
   applyTheme((S.getPrefs() || {}).theme || 'light', false);
+  S.ensureDemoSession();
   route(true);
 })();

@@ -1,6 +1,7 @@
 /* ============================================================================
  * TaskFlow — Core views (frontend-only build)
- * Public landing page, sign-in / registration, dashboard and project list.
+ * Dashboard and project list (the app opens straight into the demo;
+ * sign-in/registration were retired — see note below).
  * Work-focused views (project workspace, tasks, settings) live in views-work.js.
  * All rendering uses event delegation (see app.js) via data-action /
  * data-change / data-input / data-form attributes, so views can re-render
@@ -40,136 +41,10 @@
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
   /* --------------------------------------------------------------------------
-   * Public landing page
+   * Sign-in / registration have been retired: the demo app opens
+   * straight into the workspace, and #/signin + #/register render
+   * blank pages (see app.js). The public marketing site is index.html.
    * ------------------------------------------------------------------------ */
-  function brandHtml() {
-    return '<a class="brand" href="#/" aria-label="TaskFlow home">' +
-      '<span class="brand-mark" aria-hidden="true">' + icon('layout-grid', 20) + '</span>' +
-      '<span>TaskFlow</span></a>';
-  }
-
-  function renderLanding() {
-    var today = S.todayISO();
-    var sampleTasks = [
-      { title: 'Design new landing page hero', status: 'in-progress', priority: 'high', dueDate: S.addDaysISO(today, 2) },
-      { title: 'Audit existing pages and content', status: 'completed', priority: 'medium', dueDate: S.addDaysISO(today, -2) },
-      { title: 'Prepare notes for Friday sprint demo', status: 'todo', priority: 'medium', dueDate: today },
-      { title: 'Optimise images and lazy loading', status: 'todo', priority: 'low', dueDate: S.addDaysISO(today, 9) }
-    ];
-    var rows = sampleTasks.map(function (t) {
-      return '<div class="mini-row"><span class="grow">' + esc(t.title) + '</span>' +
-        U.priorityBadge(t.priority) + U.dueBadge(t) + '</div>';
-    }).join('');
-
-    var features = [
-      { icon: 'folder', title: 'Projects & progress', text: 'Create projects with deadlines and statuses, and watch progress update automatically as tasks are completed.' },
-      { icon: 'columns', title: 'Kanban board view', text: 'See work by status — To Do, In Progress and Completed — and move cards by dragging them or using the status dropdown.' },
-      { icon: 'flag', title: 'Priorities & deadlines', text: 'Set Low, Medium or High priority plus due dates. Overdue and due-soon work is flagged with text and icons, never colour alone.' },
-      { icon: 'search', title: 'Search & filters', text: 'Find work fast with combined search and filters for status, priority, project and due date — cleared in one click.' },
-      { icon: 'monitor', title: 'Works everywhere', text: 'A responsive layout that adapts from phone to desktop, with keyboard-accessible controls and visible focus states.' },
-      { icon: 'shield', title: 'Private on your device', text: 'This frontend-only demo stores everything locally in your browser. No database, no server — your data never leaves the device.' }
-    ];
-    var featureCards = features.map(function (f) {
-      return '<div class="feature-card"><span class="feature-icon">' + icon(f.icon, 20) + '</span>' +
-        '<h3>' + esc(f.title) + '</h3><p>' + esc(f.text) + '</p></div>';
-    }).join('');
-
-    return '' +
-      '<header class="public-nav">' + brandHtml() +
-      '<nav class="nav-links" aria-label="Public">' +
-      '<a href="#/signin">Sign in</a>' +
-      '<a class="btn btn-primary btn-sm" href="#/register">Get started</a>' +
-      '</nav></header>' +
-
-      '<main>' +
-      '<section class="hero">' +
-      '<div>' +
-      '<h1>Plan projects.<br><span class="accent">Finish the work.</span></h1>' +
-      '<p class="lede">TaskFlow helps students, freelancers and small teams organise projects, break work into tasks, set priorities and deadlines, and see progress at a glance.</p>' +
-      '<div class="hero-actions">' +
-      '<a class="btn btn-primary btn-lg" href="#/register">Create free account</a>' +
-      '<a class="btn btn-secondary btn-lg" href="#/signin">Sign in</a>' +
-      '</div>' +
-      '<p class="hero-note">Frontend-only demo build · HTML, CSS &amp; JavaScript · No database, no backend</p>' +
-      '</div>' +
-      '<div class="hero-preview" aria-label="Preview of the TaskFlow board">' +
-      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">' +
-      '<h3 style="margin:0;flex:1">Website Redesign</h3>' + U.projectStatusBadge('active') + '</div>' +
-      U.progressBar(50, '50%') +
-      '<p style="font-size:12.5px;margin:6px 0 4px" class="text-muted">3 of 6 tasks completed</p>' +
-      rows +
-      '</div>' +
-      '</section>' +
-
-      '<section class="feature-grid" id="features" aria-label="Key features">' + featureCards + '</section>' +
-      '</main>' +
-
-      '<p class="footer-note">TaskFlow is a frontend-only demo: data is stored in this browser only (localStorage) and is not secure, shared or production-grade.</p>';
-  }
-
-  /* --------------------------------------------------------------------------
-   * Authentication screens
-   * ------------------------------------------------------------------------ */
-  function authShell(title, cardHtml) {
-    document.title = title + ' — TaskFlow';
-    return '<div class="auth-wrap">' +
-      '<header class="public-nav">' + brandHtml() +
-      '<nav class="nav-links" aria-label="Public"><a href="#/">Back to home</a></nav></header>' +
-      '<main class="auth-main"><div class="auth-card">' + cardHtml + '</div></main>' +
-      '</div>';
-  }
-
-  function passwordField(id, label, name, autocomplete, hint) {
-    return '<div class="field"><label for="' + id + '">' + label + '</label>' +
-      '<div class="password-wrap">' +
-      '<input class="input" type="password" id="' + id + '" name="' + name + '" autocomplete="' + autocomplete + '" placeholder="••••••••" required>' +
-      '<button type="button" class="password-toggle" data-action="toggle-password" data-target="' + id + '" aria-label="Show password">' + icon('eye', 18) + '</button>' +
-      '</div>' +
-      (hint ? '<p class="hint">' + esc(hint) + '</p>' : '') +
-      '<p class="error-msg" data-error-for="' + name + '"></p></div>';
-  }
-
-  function renderSignIn() {
-    var card =
-      '<h1>Welcome back</h1>' +
-      '<p class="sub">Sign in to access your projects and tasks.</p>' +
-      '<form data-form="signin" novalidate>' +
-      '<div class="form-alert error" data-form-alert role="alert" hidden></div>' +
-      '<div class="field"><label for="si-email">Email address</label>' +
-      '<input class="input" type="email" id="si-email" name="email" autocomplete="email" placeholder="you@example.com" required>' +
-      '<p class="error-msg" data-error-for="email"></p></div>' +
-      passwordField('si-password', 'Password', 'password', 'current-password') +
-      '<button type="submit" class="btn btn-primary btn-block">' + icon('check', 16) + 'Sign in</button>' +
-      '</form>' +
-      '<div class="demo-box">' +
-      '<p><strong>Just looking?</strong> Use the demo account — it loads a sample workspace with projects and tasks.</p>' +
-      '<p style="margin:6px 0 10px">Email <code>demo@taskflow.app</code> · Password <code>demo1234</code></p>' +
-      '<button type="button" class="btn btn-secondary btn-sm btn-block" data-action="demo-login">' + icon('activity', 15) + 'Sign in with demo account</button>' +
-      '</div>' +
-      '<p class="auth-switch">New to TaskFlow? <a href="#/register">Create an account</a></p>' +
-      '<p class="text-muted" style="font-size:12.5px;margin-top:14px;text-align:center">Demo build: accounts and data are stored only in this browser. Not secure or production-grade.</p>';
-    return authShell('Sign in', card);
-  }
-
-  function renderRegister() {
-    var card =
-      '<h1>Create your account</h1>' +
-      '<p class="sub">Start organising projects and tasks in minutes.</p>' +
-      '<form data-form="register" novalidate>' +
-      '<div class="form-alert error" data-form-alert role="alert" hidden></div>' +
-      '<div class="field"><label for="rg-name">Full name</label>' +
-      '<input class="input" type="text" id="rg-name" name="name" autocomplete="name" placeholder="Your name" required>' +
-      '<p class="error-msg" data-error-for="name"></p></div>' +
-      '<div class="field"><label for="rg-email">Email address</label>' +
-      '<input class="input" type="email" id="rg-email" name="email" autocomplete="email" placeholder="you@example.com" required>' +
-      '<p class="error-msg" data-error-for="email"></p></div>' +
-      passwordField('rg-password', 'Password', 'password', 'new-password', 'At least 6 characters.') +
-      '<button type="submit" class="btn btn-primary btn-block">' + icon('check', 16) + 'Create account</button>' +
-      '</form>' +
-      '<p class="auth-switch">Already registered? <a href="#/signin">Sign in</a></p>' +
-      '<p class="text-muted" style="font-size:12.5px;margin-top:14px;text-align:center">Demo build: your account is stored only in this browser. Not secure or production-grade.</p>';
-    return authShell('Create account', card);
-  }
 
   /* --------------------------------------------------------------------------
    * Dashboard
@@ -508,9 +383,6 @@
    * Public view API (extended by views-work.js)
    * ------------------------------------------------------------------------ */
   window.TFViews = {
-    renderLanding: renderLanding,
-    renderSignIn: renderSignIn,
-    renderRegister: renderRegister,
     renderDashboard: renderDashboard,
     renderProjects: renderProjects,
     refreshProjects: refreshProjects,

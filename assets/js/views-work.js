@@ -586,7 +586,7 @@
       '<p class="error-msg" data-error-for="email"></p></div>' +
       '<button type="submit" class="btn btn-primary">' + icon('check', 16) + 'Save changes</button>' +
       '</form>' +
-      '<p class="text-muted" style="font-size:12.5px;margin-top:14px">Demo build only: changes are saved in this browser (localStorage). There is no server account to update, and the demo password stays the same.</p>' +
+      '<p class="text-muted" style="font-size:12.5px;margin-top:14px">Demo build only: changes are saved in this browser (localStorage). There is no server account to update.</p>' +
       '</section>' +
 
       '<div style="display:flex;flex-direction:column;gap:16px">' +
@@ -598,7 +598,7 @@
 
       '<section class="card danger-zone"><div class="card-head"><h2>Danger zone</h2></div>' +
       '<div class="danger-actions">' +
-      '<p><strong>Reset demo data.</strong> Restore the sample workspace and sign out. Your current projects and tasks will be replaced by the demo data.</p>' +
+      '<p><strong>Reset demo data.</strong> Restore the original sample workspace. Your current projects and tasks will be replaced by the demo data.</p>' +
       '<button type="button" class="btn btn-secondary" data-action="danger-reset">' + icon('restore', 15) + 'Reset demo data</button>' +
       '<p><strong>Erase everything.</strong> Delete all TaskFlow data stored in this browser. The app will start empty next time. This cannot be undone.</p>' +
       '<button type="button" class="btn btn-danger-soft" data-action="danger-wipe">' + icon('trash', 15) + 'Erase all local data</button>' +
